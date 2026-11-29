@@ -1,80 +1,102 @@
 <!DOCTYPE html>
-
 <html lang="es">
 
-    <head>
-        <meta charset="UTF-8">
-        <title></title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Limpieza ### ### ###</title> <!-- AGREGAR NOMBRE DE LA EMPRESA -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
 
-        <link rel="stylesheet" href="style.css"> 
+<body>
 
-    </head>
+    <!-- ENCABEZADO DEL PROYECTO -->
+    <header>
+        <h1>Limpieza ### ### ###</h1> <!-- AGREGAR NOMBRE DE LA EMPRESA -->
+        <p>Productos de limpieza para un hogar impecable.</p>
+        <nav></nav>
+    </header>
 
-    <body>
-        
-        <header>
-            <h1></h1>
-            <nav></nav>
-        </header>
+    <main>
 
-        
-        <main>
+        <!-- PARTE DE EDGAR: CATEGORÍAS -->
+        <section id="categorias">
+            <h2>Nuestras categorías de limpieza</h2>
 
-            <section id="categorias">
+            <p>
+                Encuentra los productos que necesitas para mantener
+                tu hogar limpio, fresco y organizado.
+            </p>
 
-                <h2>Nuestras categorías de limpieza</h2>
+            <h3 id="lista-categorias">Explora nuestras categorías</h3>
 
-                <p>
-                    Encuentra los productos que necesitas para mantener
-                    tu hogar limpio, fresco y organizado.
-                </p>
+            <ul>
+                <li>
+                    <h3>Detergentes</h3>
+                    <p>Productos para lavar ropa y eliminar la suciedad.</p>
+                </li>
 
-                <h3 id="lista-categorias">Explora nuestras categorías</h3> 
+                <li>
+                    <h3>Desinfectantes</h3>
+                    <p>Productos que ayudan a eliminar gérmenes y bacterias.</p>
+                </li>
 
-                <ul>
-                    <li>
-                        <h3>Detergentes</h3>
-                        <p>Productos para lavar ropa y eliminar la suciedad.</p>
-                    </li>
+                <li>
+                    <h3>Productos para baños</h3>
+                    <p>Artículos para limpiar inodoros, lavamanos y duchas.</p>
+                </li>
 
-                    <li>
-                        <h3>Desinfectantes</h3>
-                        <p>Productos que ayudan a eliminar gérmenes y bacterias.</p>
-                    </li>
+                <li>
+                    <h3>Limpiadores de pisos</h3>
+                    <p>Productos para limpiar y dar brillo a diferentes superficies.</p>
+                </li>
 
-                    <li>
-                        <h3>Productos para baños</h3>
-                        <p>Artículos para limpiar inodoros, lavamanos y duchas.</p>
-                    </li>
+                <li>
+                    <h3>Utensilios de limpieza</h3>
+                    <p>Escobas, trapeadores, esponjas y accesorios para el hogar.</p>
+                </li>
+            </ul>
 
-                    <li>
-                        <h3>Limpiadores de pisos</h3>
-                        <p>Productos para limpiar y dar brillo a diferentes superficies.</p>
-                    </li>
+            <p>
+                <a href="#lista-categorias">Explorar categorías</a>
+            </p>
+        </section>
 
-                    <li>
-                        <h3>Utensilios de limpieza</h3>
-                        <p>Escobas, trapeadores, esponjas y accesorios para el hogar.</p>
-                    </li>
-                </ul>
+        <!-- AQUI AGREGUEN LAS DEMÁS PARTES (TABLA DE PRODUCTOS, ETC.) -->
+        <section></section>
 
-                <p>
-                    <a href="#lista-categorias">Explorar categorías</a>
-                </p>
+    </main>
 
-            </section>
+    <!-- PUNTO 5: PIE DE PÁGINA -->
+    <footer class="footer">
+        <div class="footer__container">
+            <p>
+                <strong>Dirección:</strong> Calle los patrones #159, piso 5, Centro de la ciudad, Santo Domingo,
+                República Dominicana
+            </p>
+            <p>
+                <strong>Teléfono:</strong> <a href="tel:+18492511756">### ### ####</a> <!-- AGREGAR NÚMERO DE TELÉFONO -->
+            </p>
+            <p><strong>Redes sociales:</strong></p>
+            <ul class="footer__links">
+                <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+                <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                <li><a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+            </ul>
+            <p class="footer__year">
+                © <span id="year">2026</span> Limpieza ### ### ###. Todos los derechos reservados. <!-- AGREGAR NOMBRE DE LA EMPRESA -->
+            </p>
+        </div>
+    </footer>
 
-            <section></section>
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
 
-        </main>
-
-
-        <footer>
-            
-        </footer>
-
-    </body>
-
-
+</body>
 
 </html>
