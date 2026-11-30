@@ -1,102 +1,105 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Limpieza ### ### ###</title> <!-- AGREGAR NOMBRE DE LA EMPRESA -->
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="estilos.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Encabezado y Promociones - Tienda de Limpieza</title>
+  <link rel="stylesheet" href="estilos.css">
 </head>
-
 <body>
 
-    <!-- ENCABEZADO DEL PROYECTO -->
-    <header>
-        <h1>Limpieza ### ### ###</h1> <!-- AGREGAR NOMBRE DE LA EMPRESA -->
-        <p>Productos de limpieza para un hogar impecable.</p>
-        <nav></nav>
-    </header>
+  <header id="inicio" class="encabezado-tienda">
+    <h1>Que la limpieza se note.</h1>
+    <p class="eslogan">Productos para cada rincón de tu hogar, porque esos pequeños detalles hacen la diferencia.</p>
+  </header>
 
-    <main>
+  <section id="promociones" class="seccion-informativa">
+    <img
+      src="img/portada-limpieza.jpg"
+      alt="Mostrador con productos de limpieza, papel higiénico, guantes, mopas y botellas limpiadoras"
+      class="imagen-principal"
+    >
 
-        <!-- PARTE DE EDGAR: CATEGORÍAS -->
-        <section id="categorias">
-            <h2>Nuestras categorías de limpieza</h2>
+    <h2>Promociones Especiales y Novedades</h2>
+    <p class="descripcion-seccion">
+      Mantén tu hogar, oficina o negocio impecable con fórmulas diseñadas para
+      limpiar a fondo y dejar un aroma fresco duradero.
+    </p>
 
-            <p>
-                Encuentra los productos que necesitas para mantener
-                tu hogar limpio, fresco y organizado.
-            </p>
+    <div class="tarjeta-promo">
+      <h3>Combo Hogar Impecable — 15% de descuento</h3>
+      <p>
+        Incluye limpiador multiusos, desinfectante concentrado y limpiavidrios.
+        Ideal para la limpieza profunda de toda la semana.
+      </p>
+    </div>
 
-            <h3 id="lista-categorias">Explora nuestras categorías</h3>
+    <div class="tarjeta-promo">
+      <h3>Cuidado Seguro por Superficie</h3>
+      <p>
+        Fórmulas pensadas para limpiar cerámica, cocina, baño y cristal sin
+        dejar residuos ni manchas.
+      </p>
+    </div>
+  </section>
 
-            <ul>
-                <li>
-                    <h3>Detergentes</h3>
-                    <p>Productos para lavar ropa y eliminar la suciedad.</p>
-                </li>
+  <section id="catalogo" class="seccion-catalogo">
+    <h2>Nuestro Catálogo</h2>
+    <p class="descripcion-seccion">Conoce nuestros productos y herramientas para mantener cada espacio impecable.</p>
 
-                <li>
-                    <h3>Desinfectantes</h3>
-                    <p>Productos que ayudan a eliminar gérmenes y bacterias.</p>
-                </li>
+    <div class="contenedor-productos">
+      <div class="tarjeta-producto">
+        <img src="img/accesorios.jpg" alt="Esponjas de limpieza, paños de microfibra y guantes amarillos" class="imagen-producto">
+        <h3>Accesorios y Paños</h3>
+        <p>Esponjas abrasivas, guantes protectores y paños de microfibra de distintos colores para cada superficie.</p>
+      </div>
 
-                <li>
-                    <h3>Productos para baños</h3>
-                    <p>Artículos para limpiar inodoros, lavamanos y duchas.</p>
-                </li>
+      <div class="tarjeta-producto">
+        <img src="img/escobas.jpg" alt="Escobas, mopas, cubetas con escurridor, cepillos y recogedor" class="imagen-producto">
+        <h3>Escobas, Mopas y Cubetas</h3>
+        <p>Equipos de piso, mopas de algodón y microfibra, cubetas escurridoras, cepillos y recogedores.</p>
+      </div>
 
-                <li>
-                    <h3>Limpiadores de pisos</h3>
-                    <p>Productos para limpiar y dar brillo a diferentes superficies.</p>
-                </li>
+      <div class="tarjeta-producto">
+        <img src="img/desinfectantes.jpg" alt="Tres botellas rociadoras Clorox desinfectantes y limpiadores" class="imagen-producto">
+        <h3>Desinfectantes en Spray</h3>
+        <p>Limpiadores desinfectantes multiusos, para cocina y removedores de moho y humedad en atomizador.</p>
+      </div>
 
-                <li>
-                    <h3>Utensilios de limpieza</h3>
-                    <p>Escobas, trapeadores, esponjas y accesorios para el hogar.</p>
-                </li>
-            </ul>
+      <div class="tarjeta-producto">
+        <img src="img/detergentes.jpg" alt="Botellas de detergente líquido y limpiadores de colores" class="imagen-producto">
+        <h3>Detergentes y Limpiadores Líquidos</h3>
+        <p>Envases de alto rendimiento para lavado de ropa y limpieza profunda en el hogar o negocio.</p>
+      </div>
 
-            <p>
-                <a href="#lista-categorias">Explorar categorías</a>
-            </p>
-        </section>
+      <div class="tarjeta-producto">
+        <img src="img/portada-limpieza.jpg" alt="Surtido completo de artículos de limpieza y aseo" class="imagen-producto">
+        <h3>Surtido General para el Hogar</h3>
+        <p>Variedad completa de insumos, papel higiénico, atomizadores, esponjas y soluciones de limpieza.</p>
+      </div>
+    </div>
+  </section>
 
-        <!-- AQUI AGREGUEN LAS DEMÁS PARTES (TABLA DE PRODUCTOS, ETC.) -->
-        <section></section>
+  <footer id="contacto" class="pie-pagina">
+    <div class="info-contacto">
+      <h3>Contáctanos</h3>
+      <p><strong>Dirección:</strong> Calle Principal #123, Sector Centro</p>
+      <p><strong>Teléfono / WhatsApp:</strong> <a href="tel:+18090000000">+1 (809) 000-0000</a></p>
+      <p><strong>Correo:</strong> <a href="mailto:ventas@tiendalimpieza.com">ventas@tiendalimpieza.com</a></p>
+      <p><strong>Horario:</strong> Lunes a Sábado de 8:00 a.m. a 6:00 p.m.</p>
+    </div>
 
-    </main>
+    <div class="redes-sociales">
+      <h3>Síguenos en Redes</h3>
+      <ul>
+        <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a href="https://wa.me/18090000000" target="_blank" rel="noopener noreferrer">WhatsApp Directo</a></li>
+      </ul>
+    </div>
 
-    <!-- PUNTO 5: PIE DE PÁGINA -->
-    <footer class="footer">
-        <div class="footer__container">
-            <p>
-                <strong>Dirección:</strong> Calle los patrones #159, piso 5, Centro de la ciudad, Santo Domingo,
-                República Dominicana
-            </p>
-            <p>
-                <strong>Teléfono:</strong> <a href="tel:+18492511756">### ### ####</a> <!-- AGREGAR NÚMERO DE TELÉFONO -->
-            </p>
-            <p><strong>Redes sociales:</strong></p>
-            <ul class="footer__links">
-                <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a></li>
-                <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-                <li><a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a></li>
-            </ul>
-            <p class="footer__year">
-                © <span id="year">2026</span> Limpieza ### ### ###. Todos los derechos reservados. <!-- AGREGAR NOMBRE DE LA EMPRESA -->
-            </p>
-        </div>
-    </footer>
-
-    <script>
-        document.getElementById("year").textContent = new Date().getFullYear();
-    </script>
+    <p class="derechos">&copy; 2026 Tienda de Limpieza. Todos los derechos reservados.</p>
+  </footer>
 
 </body>
-
 </html>
