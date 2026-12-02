@@ -11,6 +11,15 @@
   <header id="inicio" class="encabezado-tienda">
     <h1>Que la limpieza se note.</h1>
     <p class="eslogan">Productos para cada rincón de tu hogar, porque esos pequeños detalles hacen la diferencia.</p>
+
+    <!-- Navegación -->
+    <nav class="menu">
+      <a href="#promociones">Promociones</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#servicios">Servicios y tarifas</a>
+      <a href="#cotizar">Cotizar</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
   </header>
 
   <section id="promociones" class="seccion-informativa">
@@ -80,6 +89,131 @@
     </div>
   </section>
 
+
+  <!-- SERVICIOS Y TARIFAS -->
+  <section id="servicios" class="seccion-servicios">
+    <h2>Servicios de Limpieza y Tarifas</h2>
+    <p class="descripcion-seccion">Estas son las tarifas base de nuestros servicios (en pesos dominicanos).</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Servicio</th>
+          <th>Descripción</th>
+          <th>Tarifa base</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Limpieza residencial</td>
+          <td>Limpieza general de casas y apartamentos.</td>
+          <td>RD$ 1,500</td>
+        </tr>
+        <tr>
+          <td>Limpieza de oficinas</td>
+          <td>Escritorios, pisos, baños y áreas comunes.</td>
+          <td>RD$ 2,500</td>
+        </tr>
+        <tr>
+          <td>Limpieza profunda</td>
+          <td>Limpieza a fondo de cocina, baños y pisos.</td>
+          <td>RD$ 3,500</td>
+        </tr>
+        <tr>
+          <td>Limpieza post-construcción</td>
+          <td>Retiro de polvo y residuos después de una obra.</td>
+          <td>RD$ 5,000</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Modalidades disponibles</h3>
+    <ul>
+      <li><strong>Única vez:</strong> un solo servicio, sin descuento.</li>
+      <li><strong>Semanal:</strong> el servicio se repite cada semana, 10% de descuento.</li>
+      <li><strong>Mensual:</strong> el servicio se repite cada mes, 5% de descuento.</li>
+    </ul>
+
+    <h3>Reglas para calcular la cotización</h3>
+    <ul>
+      <li>Se suman las tarifas base de los servicios elegidos.</li>
+      <li>Tamaño del espacio: pequeño (x1), mediano (x1.5) y grande (x2).</li>
+      <li>Si se elige un sábado, se agrega un recargo de 10%.</li>
+      <li>Si se eligen 2 o más servicios, se aplica un descuento de 5%.</li>
+      <li>Modalidad semanal: 10% de descuento. Modalidad mensual: 5% de descuento.</li>
+    </ul>
+  </section>
+
+  <!-- FORMULARIO DE COTIZACIÓN -->
+  <section id="cotizar" class="seccion-cotizacion">
+    <h2>Solicita tu Cotización</h2>
+    <p class="descripcion-seccion">
+      Completa el formulario. El resultado es una estimación académica y una simulación:
+      no se envía ni se confirma ninguna solicitud real.
+    </p>
+
+    <form id="formulario" novalidate>
+
+      <fieldset class="grupo">
+        <legend>1. Servicios (puedes elegir varios)</legend>
+        <label class="opcion"><input type="checkbox" name="servicio" value="Limpieza residencial" data-precio="1500"> Limpieza residencial - RD$ 1,500</label>
+        <label class="opcion"><input type="checkbox" name="servicio" value="Limpieza de oficinas" data-precio="2500"> Limpieza de oficinas - RD$ 2,500</label>
+        <label class="opcion"><input type="checkbox" name="servicio" value="Limpieza profunda" data-precio="3500"> Limpieza profunda - RD$ 3,500</label>
+        <label class="opcion"><input type="checkbox" name="servicio" value="Limpieza post-construcción" data-precio="5000"> Limpieza post-construcción - RD$ 5,000</label>
+      </fieldset>
+
+      <div class="grupo">
+        <label for="tamano">2. Tamaño del espacio</label><br>
+        <select id="tamano">
+          <option value="">-- Selecciona --</option>
+          <option value="pequeno">Pequeño (hasta 60 m²)</option>
+          <option value="mediano">Mediano (61 a 150 m²)</option>
+          <option value="grande">Grande (más de 150 m²)</option>
+        </select>
+      </div>
+
+      <fieldset class="grupo">
+        <legend>3. Modalidad</legend>
+        <label class="opcion"><input type="radio" name="modalidad" value="unica"> Única vez</label>
+        <label class="opcion"><input type="radio" name="modalidad" value="semanal"> Semanal</label>
+        <label class="opcion"><input type="radio" name="modalidad" value="mensual"> Mensual</label>
+      </fieldset>
+
+      <div class="grupo">
+        <label for="fecha">4. Fecha</label><br>
+        <input type="date" id="fecha">
+      </div>
+
+      <div class="grupo">
+        <label for="hora">5. Hora (entre 8:00 a.m. y 6:00 p.m.)</label><br>
+        <input type="time" id="hora">
+      </div>
+
+      <div class="grupo">
+        <label for="nombre">6. Nombre completo</label><br>
+        <input type="text" id="nombre">
+      </div>
+
+      <div class="grupo">
+        <label for="telefono">7. Teléfono</label><br>
+        <input type="tel" id="telefono" placeholder="809-000-0000">
+      </div>
+
+      <div class="grupo">
+        <label for="correo">8. Correo electrónico</label><br>
+        <input type="email" id="correo">
+      </div>
+
+      <button type="submit">Calcular cotización</button>
+      <button type="reset" class="secundario" id="btn-limpiar">Limpiar</button>
+    </form>
+
+    <!-- Aquí se muestran los errores y el resumen -->
+    <div id="errores" class="errores oculto"></div>
+    <div id="resumen" class="resumen oculto"></div>
+  </section>
+
+
   <footer id="contacto" class="pie-pagina">
     <div class="info-contacto">
       <h3>Contáctanos</h3>
@@ -100,6 +234,6 @@
 
     <p class="derechos">&copy; 2026 Tienda de Limpieza. Todos los derechos reservados.</p>
   </footer>
- <a href="Script.js"></a>
+ <script src="Script.js"></script>
 </body>
 </html>
