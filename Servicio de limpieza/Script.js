@@ -91,7 +91,7 @@ formulario.addEventListener("submit", function (evento) {
     errores.push("El teléfono debe tener 10 números. Ejemplo: 809-000-0000.");
   }
 
-  // El correo debe tener @ y un punto despuÃ©s
+  // El correo debe tener @ y un punto después
   if (correo === "") {
     errores.push("Debes escribir tu correo electrónico.");
   } else if (!correo.includes("@") || !correo.includes(".") || correo.length < 6) {
@@ -104,11 +104,11 @@ formulario.addEventListener("submit", function (evento) {
     return;
   }
 
-  // 4. Calcular la cotizaciÃ³n
+  // 4. Calcular la cotización
   calcularCotizacion(serviciosMarcados, tamano, modalidadMarcada.value, fecha, hora, nombre);
 });
 
-// ---------- Mostrar los errores en la pÃ¡gina ----------
+// ---------- Mostrar los errores en la pagina ----------
 function mostrarErrores(lista) {
   let html = "<strong>Por favor corrige lo siguiente:</strong><ul>";
   for (let i = 0; i < lista.length; i++) {
@@ -177,6 +177,7 @@ function calcularCotizacion(servicios, tamano, modalidad, fecha, hora, nombre) {
   }
   html += "</ul>";
   html += '<p class="total">Cotización estimada: ' + formatearDinero(total) + "</p>";
+  html += "<p><em>Muchas Gracias!</em></p>";
   
 
   divResumen.innerHTML = html;
@@ -328,8 +329,7 @@ document.getElementById("btn-vaciar").addEventListener("click", function () {
 
 // Evento: finalizar compra (simulación)
 document.getElementById("btn-comprar").addEventListener("click", function () {
-  carritoMensaje.innerHTML = "<strong>¡Gracias por tu compra!</strong> " +
-    "<em>Esto es una simulación: no se realizó ningún pedido real.</em>";
+  carritoMensaje.innerHTML = "<strong>¡Gracias por tu compra!</strong>;
   carritoMensaje.classList.remove("oculto");
   carrito = [];
   guardarCarrito();
