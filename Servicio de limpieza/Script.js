@@ -329,7 +329,7 @@ document.getElementById("btn-vaciar").addEventListener("click", function () {
 
 // Evento: finalizar compra (simulación)
 document.getElementById("btn-comprar").addEventListener("click", function () {
-  carritoMensaje.innerHTML = "<strong>¡Gracias por tu compra!</strong>;
+  carritoMensaje.innerHTML = "<strong>¡Gracias por tu compra!</strong>";
   carritoMensaje.classList.remove("oculto");
   carrito = [];
   guardarCarrito();
