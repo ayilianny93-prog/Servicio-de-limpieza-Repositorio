@@ -12,7 +12,7 @@ const campoFecha = document.getElementById("fecha");
 const multiplicadorTamano = { pequeno: 1, mediano: 1.5, grande: 2 };
 const nombreTamano = { pequeno: "Pequeño", mediano: "Mediano", grande: "Grande" };
 const descuentoModalidad = { unica: 0, semanal: 10, mensual: 5 };
-const nombreModalidad = { unica: "Ãšnica vez", semanal: "Semanal", mensual: "Mensual" };
+const nombreModalidad = { unica: "Única vez", semanal: "Semanal", mensual: "Mensual" };
 const recargoSabado = 10;   // porcentaje
 const descuentoVarios = 5;  // porcentaje
 
@@ -177,7 +177,7 @@ function calcularCotizacion(servicios, tamano, modalidad, fecha, hora, nombre) {
   }
   html += "</ul>";
   html += '<p class="total">Cotización estimada: ' + formatearDinero(total) + "</p>";
-  html += "<p><em>Esto es una simulación académica. La solicitud no fue enviada ni confirmada.</em></p>";
+  
 
   divResumen.innerHTML = html;
   divResumen.classList.remove("oculto");
