@@ -19,6 +19,7 @@
       <a href="#servicios">Servicios y tarifas</a>
       <a href="#cotizar">Cotizar</a>
       <a href="#contacto">Contacto</a>
+      <a href="#carrito">Carrito (<span id="contador-carrito">0</span>)</a>
     </nav>
   </header>
 
@@ -52,43 +53,69 @@
     </div>
   </section>
 
+  <!-- Seccion catalogo -->
+  
   <section id="catalogo" class="seccion-catalogo">
     <h2>Nuestro Catálogo</h2>
     <p class="descripcion-seccion">Conoce nuestros productos y herramientas para mantener cada espacio impecable.</p>
 
     <div class="contenedor-productos">
-      <div class="tarjeta-producto">
+      <div class="tarjeta-producto" data-precio="350">
         <img src="img/accesorios.jpg" alt="Esponjas de limpieza, paños de microfibra y guantes amarillos" class="imagen-producto">
         <h3>Accesorios y Paños</h3>
         <p>Esponjas abrasivas, guantes protectores y paños de microfibra de distintos colores para cada superficie.</p>
+        <p class="precio-producto">RD$ <span class="valor-precio"></span></p>
+        <button type="button" class="btn-carrito">Añadir al carrito</button>
       </div>
 
-      <div class="tarjeta-producto">
+      <div class="tarjeta-producto" data-precio="600">
         <img src="img/escobas.jpg" alt="Escobas, mopas, cubetas con escurridor, cepillos y recogedor" class="imagen-producto">
         <h3>Escobas, Mopas y Cubetas</h3>
         <p>Equipos de piso, mopas de algodón y microfibra, cubetas escurridoras, cepillos y recogedores.</p>
+        <p class="precio-producto">RD$ <span class="valor-precio"></span></p>
+        <button type="button" class="btn-carrito">Añadir al carrito</button>
       </div>
 
-      <div class="tarjeta-producto">
+      <div class="tarjeta-producto"  data-precio="275">
         <img src="img/desinfectantes.jpg" alt="Tres botellas rociadoras Clorox desinfectantes y limpiadores" class="imagen-producto">
         <h3>Desinfectantes en Spray</h3>
         <p>Limpiadores desinfectantes multiusos, para cocina y removedores de moho y humedad en atomizador.</p>
+        <p class="precio-producto">RD$ <span class="valor-precio"></span></p>
+        <button type="button" class="btn-carrito">Añadir al carrito</button>
       </div>
 
-      <div class="tarjeta-producto">
+      <div class="tarjeta-producto" data-precio="450">
         <img src="img/detergentes.jpg" alt="Botellas de detergente líquido y limpiadores de colores" class="imagen-producto">
         <h3>Detergentes y Limpiadores Líquidos</h3>
         <p>Envases de alto rendimiento para lavado de ropa y limpieza profunda en el hogar o negocio.</p>
+        <p class="precio-producto">RD$ <span class="valor-precio"></span></p>
+        <button type="button" class="btn-carrito">Añadir al carrito</button>
       </div>
 
-      <div class="tarjeta-producto">
+      <div class="tarjeta-producto" data-precio="5600">
         <img src="img/portada-limpieza.jpg" alt="Surtido completo de artículos de limpieza y aseo" class="imagen-producto">
         <h3>Surtido General para el Hogar</h3>
         <p>Variedad completa de insumos, papel higiénico, atomizadores, esponjas y soluciones de limpieza.</p>
+        <p class="precio-producto">RD$ <span class="valor-precio"></span></p>
+        <button type="button" class="btn-carrito">Añadir al carrito</button>
       </div>
+      
     </div>
   </section>
 
+  <!-- Seccion de carrito -->
+
+  <section id="carrito" class="seccion-carrito">
+      <h2>🛒 Tu Carrito</h2>
+      <p id="carrito-vacio">Tu carrito está vacío. Añade productos del catálogo.</p>
+      <div id="carrito-items"></div>
+      <div id="carrito-pie" class="oculto">
+        <p class="total" id="carrito-total"></p>
+        <button type="button" id="btn-vaciar" class="secundario">Vaciar carrito</button>
+        <button type="button" id="btn-comprar">Finalizar compra</button>
+      </div>
+      <div id="carrito-mensaje" class="resumen oculto"></div>
+    </section>
 
   <!-- SERVICIOS Y TARIFAS -->
   <section id="servicios" class="seccion-servicios">
