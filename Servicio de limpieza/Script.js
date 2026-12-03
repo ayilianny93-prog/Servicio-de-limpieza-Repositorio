@@ -2,27 +2,27 @@
 // Cotizador de servicios de limpieza
 // =====================================================
 
-// ---------- Elementos de la pÃ¡gina ----------
+// ---------- Elementos de la pagina ----------
 const formulario = document.getElementById("formulario");
 const divErrores = document.getElementById("errores");
 const divResumen = document.getElementById("resumen");
 const campoFecha = document.getElementById("fecha");
 
-// ---------- Datos de las reglas de cotizaciÃ³n ----------
+// ---------- Datos de las reglas de cotizacion ----------
 const multiplicadorTamano = { pequeno: 1, mediano: 1.5, grande: 2 };
-const nombreTamano = { pequeno: "PequeÃ±o", mediano: "Mediano", grande: "Grande" };
+const nombreTamano = { pequeno: "Pequeño", mediano: "Mediano", grande: "Grande" };
 const descuentoModalidad = { unica: 0, semanal: 10, mensual: 5 };
 const nombreModalidad = { unica: "Ãšnica vez", semanal: "Semanal", mensual: "Mensual" };
 const recargoSabado = 10;   // porcentaje
 const descuentoVarios = 5;  // porcentaje
 
-// ---------- Guardar y recuperar la posiciÃ³n de la pÃ¡gina ----------
-// Cada vez que el usuario hace scroll, guardamos la posiciÃ³n
+// ---------- Guardar y recuperar la posicion de la pagina ----------
+// Cada vez que el usuario hace scroll, guardamos la posicion
 window.addEventListener("scroll", function () {
   localStorage.setItem("posicionScroll", window.scrollY);
 });
 
-// Al cargar la pÃ¡gina, volvemos a la posiciÃ³n guardada
+// Al cargar la pagina, volvemos a la posicion guardada
 window.addEventListener("load", function () {
   const posicionGuardada = localStorage.getItem("posicionScroll");
   if (posicionGuardada !== null) {
@@ -30,7 +30,7 @@ window.addEventListener("load", function () {
   }
 });
 
-// ---------- La fecha mÃ­nima es hoy ----------
+// ---------- La fecha maxima es hoy ----------
 const hoy = new Date();
 const mes = String(hoy.getMonth() + 1).padStart(2, "0");
 const dia = String(hoy.getDate()).padStart(2, "0");
@@ -39,10 +39,10 @@ campoFecha.min = fechaHoy;
 
 // ---------- Evento: enviar el formulario ----------
 formulario.addEventListener("submit", function (evento) {
-  // Evitamos que la pÃ¡gina se recargue
+  // Evitamos que la pagina se recargue
   evento.preventDefault();
 
-  // 1. Leer los datos del formulario (DOM)
+  // 1. Leer los datos del formulario
   const serviciosMarcados = document.querySelectorAll('input[name="servicio"]:checked');
   const tamano = document.getElementById("tamano").value;
   const modalidadMarcada = document.querySelector('input[name="modalidad"]:checked');
@@ -59,7 +59,7 @@ formulario.addEventListener("submit", function (evento) {
     errores.push("Debes seleccionar al menos un servicio.");
   }
   if (tamano === "") {
-    errores.push("Debes seleccionar el tamaÃ±o del espacio.");
+    errores.push("Debes seleccionar el tamaño del espacio.");
   }
   if (modalidadMarcada === null) {
     errores.push("Debes seleccionar una modalidad.");
@@ -80,22 +80,22 @@ formulario.addEventListener("submit", function (evento) {
   }
 
   if (nombre.length < 3) {
-    errores.push("Escribe tu nombre completo (mÃ­nimo 3 letras).");
+    errores.push("Escribe tu nombre completo (mínimo 3 letras).");
   }
 
-  // El telÃ©fono debe tener 10 nÃºmeros (se ignoran guiones y espacios)
+  // El telefono debe tener 10 numeros (se ignoran guiones y espacios)
   const soloNumeros = telefono.replace(/[^0-9]/g, "");
   if (telefono === "") {
-    errores.push("Debes escribir tu telÃ©fono.");
+    errores.push("Debes escribir tu telefono.");
   } else if (soloNumeros.length !== 10) {
-    errores.push("El telÃ©fono debe tener 10 nÃºmeros. Ejemplo: 809-000-0000.");
+    errores.push("El teléfono debe tener 10 números. Ejemplo: 809-000-0000.");
   }
 
   // El correo debe tener @ y un punto despuÃ©s
   if (correo === "") {
-    errores.push("Debes escribir tu correo electrÃ³nico.");
+    errores.push("Debes escribir tu correo electrónico.");
   } else if (!correo.includes("@") || !correo.includes(".") || correo.length < 6) {
-    errores.push("El correo no tiene un formato vÃ¡lido.");
+    errores.push("El correo no tiene un formato válido.");
   }
 
   // 3. Si hay errores, los mostramos y no seguimos
@@ -197,3 +197,145 @@ formulario.addEventListener("reset", function () {
   divErrores.classList.add("oculto");
   divResumen.classList.add("oculto");
 });
+
+
+
+// =====================================================
+// CARRITO DE COMPRAS
+// =====================================================
+
+// Elementos del carrito
+const contadorCarrito = document.getElementById("contador-carrito");
+const carritoItems = document.getElementById("carrito-items");
+const carritoVacio = document.getElementById("carrito-vacio");
+const carritoPie = document.getElementById("carrito-pie");
+const carritoTotal = document.getElementById("carrito-total");
+const carritoMensaje = document.getElementById("carrito-mensaje");
+
+// Recuperar el carrito guardado para no perder al refrescar
+
+let carrito = [];
+try {
+  carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+  // Descartar productos guardados con precio inválido (null o NaN)
+  carrito = carrito.filter(function (p) {
+    return p && Number(p.precio) > 0 && p.cantidad > 0;
+  });
+} catch (e) {
+  carrito = [];
+}
+
+// Mostrar el precio en cada tarjeta de producto
+document.querySelectorAll(".tarjeta-producto").forEach(function (tarjeta) {
+  tarjeta.querySelector(".valor-precio").textContent =
+    Number(tarjeta.dataset.precio).toLocaleString("en-US");
+});
+
+// Guardar el carrito y volver a dibujarlo
+
+function guardarCarrito() {
+  dibujarCarrito();
+  // si el navegador bloquea localStorage, el carrito igual funciona
+  try {
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+  } catch (e) {}
+}
+
+// Dibujar el carrito en la página
+function dibujarCarrito() {
+  let html = "";
+  let total = 0;
+  let cantidadTotal = 0;
+
+  for (let i = 0; i < carrito.length; i++) {
+    const p = carrito[i];
+    const subtotal = p.precio * p.cantidad;
+    total += subtotal;
+    cantidadTotal += p.cantidad;
+
+    html += '<div class="item-carrito">' +
+      '<div class="info"><strong>' + p.nombre + '</strong><br>' +
+      formatearDinero(p.precio) + ' c/u</div>' +
+      '<div class="cantidad">' +
+      '<button type="button" data-accion="restar" data-indice="' + i + '">-</button>' +
+      p.cantidad +
+      '<button type="button" data-accion="sumar" data-indice="' + i + '">+</button>' +
+      '</div>' +
+      '<div>' + formatearDinero(subtotal) + '</div>' +
+      '<button type="button" class="btn-quitar" data-accion="quitar" data-indice="' + i + '">Quitar</button>' +
+      '</div>';
+  }
+
+  carritoItems.innerHTML = html;
+  contadorCarrito.textContent = cantidadTotal;
+  carritoTotal.textContent = "Total: " + formatearDinero(total);
+
+  const vacio = carrito.length === 0;
+  carritoVacio.classList.toggle("oculto", !vacio);
+  carritoPie.classList.toggle("oculto", vacio);
+}
+
+// Evento: botones "Añadir al carrito" en los productos
+document.querySelectorAll(".btn-carrito").forEach(function (boton) {
+  boton.addEventListener("click", function () {
+    const tarjeta = boton.closest(".tarjeta-producto");
+    const nombre = tarjeta.querySelector("h3").textContent;
+    const precio = Number(tarjeta.dataset.precio);
+
+    // Si ya está en el carrito, solo aumentamos la cantidad
+    const existente = carrito.find(function (p) { return p.nombre === nombre; });
+    if (existente) {
+      existente.cantidad++;
+    } else {
+      carrito.push({ nombre: nombre, precio: precio, cantidad: 1 });
+    }
+
+    carritoMensaje.classList.add("oculto");
+    guardarCarrito();
+
+    // Pequeño aviso visual en el botón
+    boton.textContent = "¡Añadido!";
+    boton.classList.add("agregado");
+    setTimeout(function () {
+      boton.textContent = "Añadir al carrito";
+      boton.classList.remove("agregado");
+    }, 900);
+  });
+});
+
+// Evento: sumar, restar y quitar dentro del carrito
+carritoItems.addEventListener("click", function (evento) {
+  const accion = evento.target.dataset.accion;
+  if (!accion) return;
+  const i = Number(evento.target.dataset.indice);
+
+  if (accion === "sumar") {
+    carrito[i].cantidad++;
+  } else if (accion === "restar") {
+    carrito[i].cantidad--;
+    if (carrito[i].cantidad <= 0) carrito.splice(i, 1);
+  } else if (accion === "quitar") {
+    carrito.splice(i, 1);
+  }
+  guardarCarrito();
+});
+
+// Evento: vaciar carrito
+document.getElementById("btn-vaciar").addEventListener("click", function () {
+  carrito = [];
+  guardarCarrito();
+});
+
+// Evento: finalizar compra (simulación)
+document.getElementById("btn-comprar").addEventListener("click", function () {
+  carritoMensaje.innerHTML = "<strong>¡Gracias por tu compra!</strong> " +
+    "<em>Esto es una simulación: no se realizó ningún pedido real.</em>";
+  carritoMensaje.classList.remove("oculto");
+  carrito = [];
+  guardarCarrito();
+});
+
+// Dibujar el carrito al cargar la página
+dibujarCarrito();
+
+
