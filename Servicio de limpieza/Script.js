@@ -120,3 +120,80 @@ function mostrarErrores(lista) {
   divErrores.classList.remove("oculto");
   divResumen.classList.add("oculto");
 }
+// ---------- Calcular y mostrar el resumen ----------
+function calcularCotizacion(servicios, tamano, modalidad, fecha, hora, nombre) {
+  const reglas = [];
+  const nombresServicios = [];
+  let total = 0;
+
+  // Sumar las tarifas base de los servicios elegidos
+  for (let i = 0; i < servicios.length; i++) {
+    total = total + Number(servicios[i].dataset.precio);
+    nombresServicios.push(servicios[i].value);
+  }
+  reglas.push("Suma de tarifas base: " + formatearDinero(total));
+
+  // Regla 1: tamaño del espacio
+  const multiplicador = multiplicadorTamano[tamano];
+  if (multiplicador > 1) {
+    total = total * multiplicador;
+    reglas.push("Espacio " + nombreTamano[tamano].toLowerCase() + ": tarifa x" + multiplicador);
+  } else {
+    reglas.push("Espacio pequeño: sin ajuste (x1)");
+  }
+
+  // Regla 2: recargo si es sábado
+  const esSabado = new Date(fecha + "T00:00:00").getDay() === 6;
+  if (esSabado) {
+    total = total + total * recargoSabado / 100;
+    reglas.push("Servicio en sábado: recargo de " + recargoSabado + "%");
+  }
+
+  // Regla 3: descuento por varios servicios
+  if (servicios.length >= 2) {
+    total = total - total * descuentoVarios / 100;
+    reglas.push("Dos o más servicios: descuento de " + descuentoVarios + "%");
+  }
+
+  // Regla 4: descuento por modalidad
+  const descuento = descuentoModalidad[modalidad];
+  if (descuento > 0) {
+    total = total - total * descuento / 100;
+    reglas.push("Modalidad " + nombreModalidad[modalidad].toLowerCase() + ": descuento de " + descuento + "%");
+  } else {
+    reglas.push("Modalidad única vez: sin descuento");
+  }
+
+  // Armar el resumen
+  let html = "<h3>Resumen de tu cotización</h3>";
+  html += "<p><strong>Cliente:</strong> " + nombre + "</p>";
+  html += "<p><strong>Servicios:</strong> " + nombresServicios.join(", ") + "</p>";
+  html += "<p><strong>Tamaño:</strong> " + nombreTamano[tamano] + "</p>";
+  html += "<p><strong>Modalidad:</strong> " + nombreModalidad[modalidad] + "</p>";
+  html += "<p><strong>Fecha y hora:</strong> " + fecha + " a las " + hora + "</p>";
+  html += "<p><strong>Reglas aplicadas:</strong></p><ul>";
+  for (let i = 0; i < reglas.length; i++) {
+    html += "<li>" + reglas[i] + "</li>";
+  }
+  html += "</ul>";
+  html += '<p class="total">Cotización estimada: ' + formatearDinero(total) + "</p>";
+  html += "<p><em>Esto es una simulación académica. La solicitud no fue enviada ni confirmada.</em></p>";
+
+  divResumen.innerHTML = html;
+  divResumen.classList.remove("oculto");
+  divErrores.classList.add("oculto");
+}
+
+// ---------- Dar formato al dinero ----------
+function formatearDinero(numero) {
+  return "RD$ " + numero.toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+}
+
+// ---------- Evento: botón limpiar ----------
+formulario.addEventListener("reset", function () {
+  divErrores.classList.add("oculto");
+  divResumen.classList.add("oculto");
+});
