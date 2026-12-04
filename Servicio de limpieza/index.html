@@ -1,266 +1,437 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Encabezado y Promociones - Tienda de Limpieza</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tienda de Limpieza - Cotizador de Servicios</title>
+
+    <link rel="stylesheet" href="estilos.css">
+
+    <script src="script.js" defer></script>
 </head>
+
 <body>
 
-  <header id="inicio" class="encabezado-tienda">
-    <h1>Que la limpieza se note.</h1>
-    <p class="eslogan">Productos para cada rincón de tu hogar, porque esos pequeños detalles hacen la diferencia.</p>
+    <!-- ENCABEZADO -->
+    <header id="inicio" class="encabezado-tienda">
 
-    <!-- Navegación -->
-    <nav class="menu">
-      <a href="#promociones">Promociones</a>
-      <a href="#catalogo">Catálogo</a>
-      <a href="#servicios">Servicios y tarifas</a>
-      <a href="#cotizar">Cotizar</a>
-      <a href="#contacto">Contacto</a>
-      <a href="#carrito">Carrito (<span id="contador-carrito">0</span>)</a>
-    </nav>
-  </header>
+        <h1>L i m p e X</h1>
 
-  <section id="promociones" class="seccion-informativa">
-    <img
-      src="img/portada-limpieza.jpg"
-      alt="Mostrador con productos de limpieza, papel higiénico, guantes, mopas y botellas limpiadoras"
-      class="imagen-principal"
-    >
+        <p class="eslogan">
+            Productos para cada rincón de tu hogar,
+            porque esos pequeños detalles hacen la diferencia.
+        </p>
 
-    <h2>Promociones Especiales y Novedades</h2>
-    <p class="descripcion-seccion">
-      Mantén tu hogar, oficina o negocio impecable con fórmulas diseñadas para
-      limpiar a fondo y dejar un aroma fresco duradero.
-    </p>
+        <nav class="menu">
+            <a href="#promociones">Promociones</a>
+            <a href="#catalogo">Catálogo</a>
+            <a href="#servicios">Servicios y tarifas</a>
+            <a href="#cotizar">Cotizar</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
 
-    <div class="tarjeta-promo">
-      <h3>Combo Hogar Impecable — 15% de descuento</h3>
-      <p>
-        Incluye limpiador multiusos, desinfectante concentrado y limpiavidrios.
-        Ideal para la limpieza profunda de toda la semana.
-      </p>
-    </div>
+    </header>
 
-    <div class="tarjeta-promo">
-      <h3>Cuidado Seguro por Superficie</h3>
-      <p>
-        Fórmulas pensadas para limpiar cerámica, cocina, baño y cristal sin
-        dejar residuos ni manchas.
-      </p>
-    </div>
-  </section>
 
-  <!-- Seccion catalogo -->
-  
-  <section id="catalogo" class="seccion-catalogo">
-    <h2>Nuestro Catálogo</h2>
-    <p class="descripcion-seccion">Conoce nuestros productos y herramientas para mantener cada espacio impecable.</p>
+    <!-- PROMOCIONES -->
+    <section id="promociones" class="seccion-informativa">
 
-    <div class="contenedor-productos">
-      <div class="tarjeta-producto" data-precio="350">
-        <img src="img/accesorios.jpg" alt="Esponjas de limpieza, paños de microfibra y guantes amarillos" class="imagen-producto">
-        <h3>Accesorios y Paños</h3>
-        <p>Esponjas abrasivas, guantes protectores y paños de microfibra de distintos colores para cada superficie.</p>
-        <p class="precio-producto">RD$ <span class="valor-precio"></span></p>
-        <button type="button" class="btn-carrito">Añadir al carrito</button>
-      </div>
+        <img
+            src="img/image.jpg"
+            alt="Productos de limpieza"
+            class="imagen-principal"
+        >
 
-      <div class="tarjeta-producto" data-precio="600">
-        <img src="img/escobas.jpg" alt="Escobas, mopas, cubetas con escurridor, cepillos y recogedor" class="imagen-producto">
-        <h3>Escobas, Mopas y Cubetas</h3>
-        <p>Equipos de piso, mopas de algodón y microfibra, cubetas escurridoras, cepillos y recogedores.</p>
-        <p class="precio-producto">RD$ <span class="valor-precio"></span></p>
-        <button type="button" class="btn-carrito">Añadir al carrito</button>
-      </div>
+        <h2>Promociones Especiales y Novedades</h2>
 
-      <div class="tarjeta-producto"  data-precio="275">
-        <img src="img/desinfectantes.jpg" alt="Tres botellas rociadoras Clorox desinfectantes y limpiadores" class="imagen-producto">
-        <h3>Desinfectantes en Spray</h3>
-        <p>Limpiadores desinfectantes multiusos, para cocina y removedores de moho y humedad en atomizador.</p>
-        <p class="precio-producto">RD$ <span class="valor-precio"></span></p>
-        <button type="button" class="btn-carrito">Añadir al carrito</button>
-      </div>
+        <p class="descripcion-seccion">
+            Mantén tu hogar, oficina o negocio impecable con
+            fórmulas diseñadas para limpiar a fondo y dejar
+            un aroma fresco duradero.
+        </p>
 
-      <div class="tarjeta-producto" data-precio="450">
-        <img src="img/detergentes.jpg" alt="Botellas de detergente líquido y limpiadores de colores" class="imagen-producto">
-        <h3>Detergentes y Limpiadores Líquidos</h3>
-        <p>Envases de alto rendimiento para lavado de ropa y limpieza profunda en el hogar o negocio.</p>
-        <p class="precio-producto">RD$ <span class="valor-precio"></span></p>
-        <button type="button" class="btn-carrito">Añadir al carrito</button>
-      </div>
+        <div class="tarjeta-promo">
 
-      <div class="tarjeta-producto" data-precio="5600">
-        <img src="img/portada-limpieza.jpg" alt="Surtido completo de artículos de limpieza y aseo" class="imagen-producto">
-        <h3>Surtido General para el Hogar</h3>
-        <p>Variedad completa de insumos, papel higiénico, atomizadores, esponjas y soluciones de limpieza.</p>
-        <p class="precio-producto">RD$ <span class="valor-precio"></span></p>
-        <button type="button" class="btn-carrito">Añadir al carrito</button>
-      </div>
-      
-    </div>
-  </section>
+            <h3>Combo Hogar Impecable — 15% de descuento</h3>
 
-  <!-- Seccion de carrito -->
+            <p>
+                Incluye limpiador multiusos, desinfectante
+                concentrado y limpiavidrios.
+            </p>
 
-  <section id="carrito" class="seccion-carrito">
-      <h2>🛒 Tu Carrito</h2>
-      <p id="carrito-vacio">Tu carrito está vacío. Añade productos del catálogo.</p>
-      <div id="carrito-items"></div>
-      <div id="carrito-pie" class="oculto">
-        <p class="total" id="carrito-total"></p>
-        <button type="button" id="btn-vaciar" class="secundario">Vaciar carrito</button>
-        <button type="button" id="btn-comprar">Finalizar compra</button>
-      </div>
-      <div id="carrito-mensaje" class="resumen oculto"></div>
+        </div>
+
+        <div class="tarjeta-promo">
+
+            <h3>Cuidado Seguro por Superficie</h3>
+
+            <p>
+                Fórmulas pensadas para limpiar cerámica,
+                cocina, baño y cristal.
+            </p>
+
+        </div>
+
     </section>
 
-  <!-- SERVICIOS Y TARIFAS -->
-  <section id="servicios" class="seccion-servicios">
-    <h2>Servicios de Limpieza y Tarifas</h2>
-    <p class="descripcion-seccion">Estas son las tarifas base de nuestros servicios (en pesos dominicanos).</p>
 
-    <table>
-      <thead>
-        <tr>
-          <th>Servicio</th>
-          <th>Descripción</th>
-          <th>Tarifa base</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Limpieza residencial</td>
-          <td>Limpieza general de casas y apartamentos.</td>
-          <td>RD$ 1,500</td>
-        </tr>
-        <tr>
-          <td>Limpieza de oficinas</td>
-          <td>Escritorios, pisos, baños y áreas comunes.</td>
-          <td>RD$ 2,500</td>
-        </tr>
-        <tr>
-          <td>Limpieza profunda</td>
-          <td>Limpieza a fondo de cocina, baños y pisos.</td>
-          <td>RD$ 3,500</td>
-        </tr>
-        <tr>
-          <td>Limpieza post-construcción</td>
-          <td>Retiro de polvo y residuos después de una obra.</td>
-          <td>RD$ 5,000</td>
-        </tr>
-      </tbody>
-    </table>
+    <!-- CATÁLOGO -->
+    <section id="catalogo" class="seccion-catalogo">
 
-    <h3>Modalidades disponibles</h3>
-    <ul>
-      <li><strong>Única vez:</strong> un solo servicio, sin descuento.</li>
-      <li><strong>Semanal:</strong> el servicio se repite cada semana, 10% de descuento.</li>
-      <li><strong>Mensual:</strong> el servicio se repite cada mes, 5% de descuento.</li>
-    </ul>
+        <h2>Nuestro Catálogo</h2>
 
-    <h3>Reglas para calcular la cotización</h3>
-    <ul>
-      <li>Se suman las tarifas base de los servicios elegidos.</li>
-      <li>Tamaño del espacio: pequeño (x1), mediano (x1.5) y grande (x2).</li>
-      <li>Si se elige un sábado, se agrega un recargo de 10%.</li>
-      <li>Si se eligen 2 o más servicios, se aplica un descuento de 5%.</li>
-      <li>Modalidad semanal: 10% de descuento. Modalidad mensual: 5% de descuento.</li>
-    </ul>
-  </section>
+        <p class="descripcion-seccion">
+            Conoce nuestros productos y herramientas
+            para mantener cada espacio impecable.
+        </p>
 
-  <!-- FORMULARIO DE COTIZACIÓN -->
-  <section id="cotizar" class="seccion-cotizacion">
-    <h2>Solicita tu Cotización</h2>
-    <p class="descripcion-seccion">
-      Completa el formulario. El resultado es una estimación académica y una simulación:
-      no se envía ni se confirma ninguna solicitud real.
-    </p>
+        <div class="contenedor-productos">
 
-    <form id="formulario" novalidate>
+            <div class="tarjeta-producto">
 
-      <fieldset class="grupo">
-        <legend>1. Servicios (puedes elegir varios)</legend>
-        <label class="opcion"><input type="checkbox" name="servicio" value="Limpieza residencial" data-precio="1500"> Limpieza residencial - RD$ 1,500</label>
-        <label class="opcion"><input type="checkbox" name="servicio" value="Limpieza de oficinas" data-precio="2500"> Limpieza de oficinas - RD$ 2,500</label>
-        <label class="opcion"><input type="checkbox" name="servicio" value="Limpieza profunda" data-precio="3500"> Limpieza profunda - RD$ 3,500</label>
-        <label class="opcion"><input type="checkbox" name="servicio" value="Limpieza post-construcción" data-precio="5000"> Limpieza post-construcción - RD$ 5,000</label>
-      </fieldset>
+                <img src="https://thumbs.dreamstime.com/b/esponjas-de-limpieza-coloridas-limpiando-guantes-y-manteles-microfibra-con-un-florero-al-fondo-textura-colores-vivos-suaves-se-400564926.jpg"
+                    alt="Accesorios de limpieza">
 
-      <div class="grupo">
-        <label for="tamano">2. Tamaño del espacio</label><br>
-        <select id="tamano">
-          <option value="">-- Selecciona --</option>
-          <option value="pequeno">Pequeño (hasta 60 m²)</option>
-          <option value="mediano">Mediano (61 a 150 m²)</option>
-          <option value="grande">Grande (más de 150 m²)</option>
-        </select>
-      </div>
+                <h3>Accesorios y Paños</h3>
 
-      <fieldset class="grupo">
-        <legend>3. Modalidad</legend>
-        <label class="opcion"><input type="radio" name="modalidad" value="unica"> Única vez</label>
-        <label class="opcion"><input type="radio" name="modalidad" value="semanal"> Semanal</label>
-        <label class="opcion"><input type="radio" name="modalidad" value="mensual"> Mensual</label>
-      </fieldset>
+                <p>
+                    Esponjas, guantes protectores y paños
+                    de microfibra.
+                </p>
 
-      <div class="grupo">
-        <label for="fecha">4. Fecha</label><br>
-        <input type="date" id="fecha">
-      </div>
+            </div>
 
-      <div class="grupo">
-        <label for="hora">5. Hora (entre 8:00 a.m. y 6:00 p.m.)</label><br>
-        <input type="time" id="hora">
-      </div>
+            <div class="tarjeta-producto">
 
-      <div class="grupo">
-        <label for="nombre">6. Nombre completo</label><br>
-        <input type="text" id="nombre">
-      </div>
+                <img src="https://upload.cdn.baselinker.com/products/3012437/018c741bfa81050cbce495a0e30cf83a.jpg"
+                    alt="Escobas y mopas">
 
-      <div class="grupo">
-        <label for="telefono">7. Teléfono</label><br>
-        <input type="tel" id="telefono" placeholder="809-000-0000">
-      </div>
+                <h3>Escobas, Mopas y Cubetas</h3>
 
-      <div class="grupo">
-        <label for="correo">8. Correo electrónico</label><br>
-        <input type="email" id="correo">
-      </div>
+                <p>
+                    Equipos para limpiar pisos y diferentes
+                    superficies.
+                </p>
 
-      <button type="submit">Calcular cotización</button>
-      <button type="reset" class="secundario" id="btn-limpiar">Limpiar</button>
-    </form>
+            </div>
 
-    <!-- Aquí se muestran los errores y el resumen -->
-    <div id="errores" class="errores oculto"></div>
-    <div id="resumen" class="resumen oculto"></div>
-  </section>
+            <div class="tarjeta-producto">
+
+                <img src="https://santaisabel.vtexassets.com/arquivos/ids/616165-900-900?width=900&height=900&aspect=true"
+                    alt="Desinfectantes">
+
+                <h3>Desinfectantes en Spray</h3>
+
+                <p>
+                    Limpiadores multiusos y desinfectantes
+                    para el hogar.
+                </p>
+
+            </div>
+
+            <div class="tarjeta-producto">
+
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjxEXfKc-6zA8yL7xsRFl6vUuJ3vq2OKkbV7GPdTTt7UomPf0l8nhosOxU&s=10"
+                    alt="Detergentes">
+
+                <h3>Detergentes y Limpiadores</h3>
+
+                <p>
+                    Productos para el lavado de ropa
+                    y limpieza profunda.
+                </p>
+
+            </div>
+
+            <div class="tarjeta-producto">
+
+                <img src="https://thumbs.dreamstime.com/b/herramientas-de-la-limpieza-en-estante-del-supermercado-37542043.jpg"
+                    alt="Artículos de limpieza">
+
+                <h3>Surtido General para el Hogar</h3>
+
+                <p>
+                    Variedad de artículos para mantener
+                    los espacios limpios.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
 
 
-  <footer id="contacto" class="pie-pagina">
-    <div class="info-contacto">
-      <h3>Contáctanos</h3>
-      <p><strong>Dirección:</strong> Calle Principal #123, Sector Centro</p>
-      <p><strong>Teléfono / WhatsApp:</strong> <a href="tel:+18090000000">+1 (809) 000-0000</a></p>
-      <p><strong>Correo:</strong> <a href="mailto:ventas@tiendalimpieza.com">ventas@tiendalimpieza.com</a></p>
-      <p><strong>Horario:</strong> Lunes a Sábado de 8:00 a.m. a 6:00 p.m.</p>
-    </div>
+    <!-- SERVICIOS Y TARIFAS -->
+    <section id="servicios" class="seccion-servicios">
 
-    <div class="redes-sociales">
-      <h3>Síguenos en Redes</h3>
-      <ul>
-        <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-        <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a></li>
-        <li><a href="https://wa.me/18090000000" target="_blank" rel="noopener noreferrer">WhatsApp Directo</a></li>
-      </ul>
-    </div>
+        <h2>Servicios de Limpieza y Tarifas</h2>
 
-    <p class="derechos">&copy; 2026 Tienda de Limpieza. Todos los derechos reservados.</p>
-  </footer>
- <script src="Script.js"></script>
+        <p class="descripcion-seccion">
+            Tarifas base de nuestros servicios en pesos dominicanos.
+        </p>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Servicio</th>
+                    <th>Descripción</th>
+                    <th>Tarifa base</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Limpieza residencial</td>
+                    <td>Limpieza general de casas y apartamentos.</td>
+                    <td>RD$ 1,500</td>
+                </tr>
+
+                <tr>
+                    <td>Limpieza de oficinas</td>
+                    <td>Escritorios, pisos, baños y áreas comunes.</td>
+                    <td>RD$ 2,500</td>
+                </tr>
+
+                <tr>
+                    <td>Limpieza profunda</td>
+                    <td>Limpieza de cocina, baños y pisos.</td>
+                    <td>RD$ 3,500</td>
+                </tr>
+
+                <tr>
+                    <td>Limpieza post-construcción</td>
+                    <td>Retiro de polvo y residuos de obras.</td>
+                    <td>RD$ 5,000</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        <h3>Modalidades disponibles</h3>
+
+        <ul>
+            <li>Única vez: sin descuento.</li>
+            <li>Semanal: 10% de descuento.</li>
+            <li>Mensual: 5% de descuento.</li>
+        </ul>
+
+        <h3>Reglas para calcular la cotización</h3>
+
+        <ul>
+            <li>Se suman las tarifas de los servicios elegidos.</li>
+            <li>Espacio pequeño: multiplicador x1.</li>
+            <li>Espacio mediano: multiplicador x1.5.</li>
+            <li>Espacio grande: multiplicador x2.</li>
+            <li>Los sábados se agrega un 10%.</li>
+            <li>Dos o más servicios reciben un 5% de descuento.</li>
+        </ul>
+
+    </section>
+
+
+    <!-- FORMULARIO -->
+    <section id="cotizar" class="seccion-cotizacion">
+
+        <h2>Solicita tu Cotización</h2>
+
+        <p class="descripcion-seccion">
+            Completa el formulario para calcular el costo
+            estimado de tu servicio.
+        </p>
+
+        <form id="formulario" novalidate>
+
+            <fieldset class="grupo">
+
+                <legend>1. Selecciona los servicios</legend>
+
+                <label class="opcion">
+                    <input type="checkbox" name="servicio"
+                        value="Limpieza residencial" data-precio="1500">
+                    Limpieza residencial - RD$ 1,500
+                </label>
+
+                <label class="opcion">
+                    <input type="checkbox" name="servicio"
+                        value="Limpieza de oficinas" data-precio="2500">
+                    Limpieza de oficinas - RD$ 2,500
+                </label>
+
+                <label class="opcion">
+                    <input type="checkbox" name="servicio"
+                        value="Limpieza profunda" data-precio="3500">
+                    Limpieza profunda - RD$ 3,500
+                </label>
+
+                <label class="opcion">
+                    <input type="checkbox" name="servicio"
+                        value="Limpieza post-construcción" data-precio="5000">
+                    Limpieza post-construcción - RD$ 5,000
+                </label>
+
+            </fieldset>
+
+
+            <div class="grupo">
+
+                <label for="tamano">2. Tamaño del espacio</label>
+
+                <select id="tamano">
+
+                    <option value="">Selecciona</option>
+                    <option value="pequeno">Pequeño</option>
+                    <option value="mediano">Mediano</option>
+                    <option value="grande">Grande</option>
+
+                </select>
+
+            </div>
+
+
+            <fieldset class="grupo">
+
+                <legend>3. Modalidad</legend>
+
+                <label class="opcion">
+                    <input type="radio" name="modalidad" value="unica">
+                    Única vez
+                </label>
+
+                <label class="opcion">
+                    <input type="radio" name="modalidad" value="semanal">
+                    Semanal
+                </label>
+
+                <label class="opcion">
+                    <input type="radio" name="modalidad" value="mensual">
+                    Mensual
+                </label>
+
+            </fieldset>
+
+
+            <div class="grupo">
+
+                <label for="fecha">4. Fecha</label>
+
+                <input type="date" id="fecha">
+
+            </div>
+
+
+            <div class="grupo">
+
+                <label for="hora">5. Hora (8:00 a.m. - 6:00 p.m.)</label>
+
+                <input type="time" id="hora">
+
+            </div>
+
+
+            <div class="grupo">
+
+                <label for="nombre">6. Nombre completo</label>
+
+                <input type="text" id="nombre"
+                    placeholder="Escribe tu nombre">
+
+            </div>
+
+
+            <div class="grupo">
+
+                <label for="telefono">7. Teléfono</label>
+
+                <input type="tel" id="telefono"
+                    placeholder="809-000-0000">
+
+            </div>
+
+
+            <div class="grupo">
+
+                <label for="correo">8. Correo electrónico</label>
+
+                <input type="email" id="correo"
+                    placeholder="ejemplo@gmail.com">
+
+            </div>
+
+
+            <div class="botones">
+
+                <button type="submit">
+                    Calcular cotización
+                </button>
+
+                <button type="reset" class="secundario">
+                    Limpiar formulario
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- RESULTADOS -->
+        <div id="errores" class="errores oculto"></div>
+
+        <div id="resumen" class="resumen oculto"></div>
+
+    </section>
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer id="contacto" class="pie-pagina">
+
+        <div>
+
+            <h3>Contáctanos</h3>
+
+            <p>Dirección: Calle Principal #123, Sector Centro de la Ciudad</p>
+
+            <p>Teléfono: +1 (809) 000-0000</p>
+
+            <p>Correo: ventas@tiendalimpieza.com</p>
+
+            <p>Horario: Lunes a sábado de 8:00 a.m. a 6:00 p.m.</p>
+
+        </div>
+
+
+        <div>
+
+            <h3>Síguenos en Redes</h3>
+
+            <p>
+                <a href="https://instagram.com" target="_blank"
+                    rel="noopener noreferrer">Instagram</a>
+            </p>
+
+            <p>
+                <a href="https://facebook.com" target="_blank"
+                    rel="noopener noreferrer">Facebook</a>
+            </p>
+
+            <p>
+                <a href="https://wa.me/18090000000" target="_blank"
+                    rel="noopener noreferrer">WhatsApp</a>
+            </p>
+
+        </div>
+
+        <p class="derechos">
+            &copy; 2026 Tienda de Limpieza. Todos los derechos reservados.
+        </p>
+
+    </footer>
+
 </body>
+
 </html>
